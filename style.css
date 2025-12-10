@@ -1,0 +1,136 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body,
+html {
+  height: 100%;
+  font-family: 'Futura PT', sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* BACKGROUND */
+body {
+  background: url("./giphy (5).gif") no-repeat center center fixed;
+  background-size: cover;
+  color: rgb(255, 255, 255);
+}
+
+/* HEADER + NAV */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 20px 40px;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 10;
+}
+
+header nav {
+  display: flex;
+  gap: 40px;
+}
+
+header nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 15px;
+  transition: transform 0.3s ease, color 0.3s ease, opacity 0.3s ease;
+  display: inline-block;
+}
+
+header nav a:hover {
+  transform: scale(1.8);
+  color: #ffffff;
+  opacity: 0.8;
+}
+
+/* SECTIONS */
+.section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.section.visible {
+  opacity: 1;
+}
+
+/* PROJECTS GRID */
+#projects .projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: auto;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+#projects.visible .projects-grid {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* PROJECT BOXES */
+.project-box {
+  position: relative;
+  width: 100%;
+  padding-top: 133%;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.4s ease;
+  border-radius: 10px;
+}
+
+.project-box img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: transform 0.4s ease;
+}
+
+.project-box:hover img {
+  transform: scale(1.05);
+}
+
+/* PROJECT INFO OVERLAY */
+.project-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.8);
+  color: rgb(255, 255, 255);
+  padding: 15px;
+  font-size: 14px;
+  opacity: 0;
+  transform: translateY(100%);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  border-radius: 0 0 10px 10px;
+}
+
+/* ACTIVE STATE */
+.project-box.active img {
+  transform: scale(1.2);
+}
+
+.project-box.active .project-info {
+  opacity: 1;
+  transform: translateY(0%);
+}
